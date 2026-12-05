@@ -14,6 +14,15 @@
     font-display: swap;
 }
 
+/* La cursiva de la portada incluye los caracteres de su título. */
+@font-face {
+    font-family: "Fraunces Hero";
+    src: url("fonts/v1/fraunces-italic-hero.woff2") format("woff2");
+    font-weight: 500 600;
+    font-style: italic;
+    font-display: swap;
+}
+
 @font-face {
     font-family: Manrope;
     src: url("fonts/v1/manrope.woff2") format("woff2");
@@ -101,6 +110,77 @@ a {
     padding-inline: var(--space-3);
 }
 
+/* Reserva espacio al aplazar secciones. Los enlaces internos calculan la página completa. */
+main:not(:has(:target)) > :is(.modules, .bonus, .compare, .fit, .paths, .social-proof, .offer, .guarantee, .steps, .faq) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--section-size, 48rem);
+}
+
+.modules,
+.bonus {
+    --section-size: 55rem;
+}
+
+.social-proof {
+    --section-size: 58rem;
+}
+
+.offer {
+    --section-size: 88rem;
+}
+
+.compare,
+.fit,
+.guarantee,
+.steps,
+.faq {
+    --section-size: 35rem;
+}
+
+@media (max-width: 1023px) {
+    .modules,
+    .bonus {
+        --section-size: 96rem;
+    }
+
+    .guarantee {
+        --section-size: 52rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .modules {
+        --section-size: 145rem;
+    }
+
+    .bonus {
+        --section-size: 135rem;
+    }
+
+    .compare,
+    .fit {
+        --section-size: 72rem;
+    }
+
+    .paths,
+    .social-proof,
+    .steps {
+        --section-size: 81rem;
+    }
+
+    .offer {
+        --section-size: 93rem;
+    }
+
+    .guarantee {
+        --section-size: 58rem;
+    }
+
+    .faq {
+        --section-size: 40rem;
+    }
+}
+
     /* ============================
     2.1 SCROLLBAR PERSONALIZADO (solo desktop / Chrome, Edge, Safari, Brave)
     ============================ */
@@ -168,6 +248,7 @@ html {
 }
 
 .hero__title-accent {
+    font-family: "Fraunces Hero", var(--font-display);
     color: var(--gold-light);
     font-style: italic;
 }
