@@ -1,0 +1,25 @@
+# El worker tiene su propio despliegue. Esta regla cubre archivos nuevos.
+/megapack-capi-worker/
+
+# Variables locales y credenciales
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+/.aws/
+
+# Archivos de herramientas y del entorno local
+/.agents/
+/.codex/
+.wrangler/
+node_modules/
+*.log
+*.bak
+.DS_Store
+Thumbs.db

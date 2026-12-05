@@ -19,31 +19,23 @@
 
         <meta name="theme-color" content="#172531"/> 
 
-        <link rel="preload" as="image" href="img/header-1.webp" fetchpriority="high"/>
+        <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+            imagesrcset="img/optimized/v1/header-1-320.avif 320w, img/optimized/v1/header-1-480.avif 480w, img/optimized/v1/header-1-560.avif 560w, img/optimized/v1/header-1-624.avif 624w"
+            imagesizes="(min-width: 1024px) 286px, (min-width: 768px) clamp(226px, calc(38vw - 34px), 286px), clamp(226px, calc(78vw - 34px), 306px)" />
 
         <!-- Open Graph -->
         <meta property="og:type" content="website"/>
         <meta property="og:title" content="+30 Plantillas Premium para Hábitos, Dinero y Negocio"/>
         <meta property="og:description" content="El sistema completo que convierte tu intención en resultados reales desde el primer día." />
-        <meta property="og:image" content="https://mentesmaestras.quest/img/imagelink.png"/>
+        <meta property="og:image" content="https://mentesmaestras.quest/favicon/og-image-512x512.png"/>
+        <meta property="og:image:width" content="512"/>
+        <meta property="og:image:height" content="512"/>
+        <meta property="og:image:alt" content="Mentes Maestras"/>
         <meta property="og:url" content="https://mentesmaestras.quest/"/>
         <meta property="og:locale" content="es_ES"/>
 
-        <!-- Fuentes -->
-        <link rel="preconnect" href="https://fonts.googleapis.com"/>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-        <link
-            rel="preload"
-            as="style"
-            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap"
-            onload="
-                this.onload = null;
-                this.rel = 'stylesheet';
-            "
-        />
-        <noscript
-            ><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap"
-        /></noscript>
+        <!-- Fuente del título -->
+        <link rel="preload" href="fonts/v1/fraunces.woff2" as="font" type="font/woff2" crossorigin />
 
         <link rel="stylesheet" href="styles.css" />
 
@@ -211,25 +203,49 @@
                     <h1 class="hero__title">+30 Plantillas Premium para <em class="hero__title-accent">Construir Hábitos</em>, Ordenar tu Dinero y Hacer Crecer tu Negocio</h1>
                     <p class="hero__subtitle">El sistema completo que convierte tu intención en resultados reales desde el primer día.</p>
 
-                    <div class="hero__carousel">
+                    <div class="hero__carousel" role="region" aria-label="Vistas previas de las plantillas" tabindex="0">
                         <div class="hero__track">
                             <figure class="hero__card">
-                                <img src="img/header-1.webp" alt="pnatillas de habitos" width="240" height="300" loading="eager" fetchpriority="high" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/header-1-320.avif 320w, img/optimized/v1/header-1-480.avif 480w, img/optimized/v1/header-1-560.avif 560w, img/optimized/v1/header-1-624.avif 624w"
+                                        sizes="(min-width: 1024px) 286px, (min-width: 768px) clamp(226px, calc(38vw - 34px), 286px), clamp(226px, calc(78vw - 34px), 306px)" />
+                                    <img src="img/header-1.webp" alt="Plantillas de hábitos" width="630" height="790" fetchpriority="high" />
+                                </picture>
                             </figure>
                             <figure class="hero__card">
-                                <img src="img/header-2.webp" alt="plantillas de finanzas" width="240" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/header-2-320.avif 320w, img/optimized/v1/header-2-480.avif 480w, img/optimized/v1/header-2-560.avif 560w, img/optimized/v1/header-2-624.avif 624w"
+                                        sizes="(min-width: 1024px) 286px, (min-width: 768px) clamp(226px, calc(38vw - 34px), 286px), clamp(226px, calc(78vw - 34px), 306px)" />
+                                    <img src="img/header-2.webp" alt="plantillas de finanzas" width="630" height="790" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="hero__card">
-                                <img src="img/header-3.webp" alt="plantillas de negocio" width="240" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/header-3-320.avif 320w, img/optimized/v1/header-3-480.avif 480w, img/optimized/v1/header-3-560.avif 560w, img/optimized/v1/header-3-624.avif 624w"
+                                        sizes="(min-width: 1024px) 286px, (min-width: 768px) clamp(226px, calc(38vw - 34px), 286px), clamp(226px, calc(78vw - 34px), 306px)" />
+                                    <img src="img/header-3.webp" alt="plantillas de negocio" width="630" height="790" loading="lazy" decoding="async" fetchpriority="low" />
+                                </picture>
                             </figure>
                             <figure class="hero__card" aria-hidden="true">
-                                <img src="img/header-1.webp" alt="plantillas de habitos" width="240" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/header-1-320.avif 320w, img/optimized/v1/header-1-480.avif 480w, img/optimized/v1/header-1-560.avif 560w, img/optimized/v1/header-1-624.avif 624w"
+                                        sizes="(min-width: 1024px) 286px, (min-width: 768px) clamp(226px, calc(38vw - 34px), 286px), clamp(226px, calc(78vw - 34px), 306px)" />
+                                    <img src="img/header-1.webp" alt="" width="630" height="790" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="hero__card" aria-hidden="true">
-                                <img src="img/header-2.webp" alt="plantillas de finanzas" width="240" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/header-2-320.avif 320w, img/optimized/v1/header-2-480.avif 480w, img/optimized/v1/header-2-560.avif 560w, img/optimized/v1/header-2-624.avif 624w"
+                                        sizes="(min-width: 1024px) 286px, (min-width: 768px) clamp(226px, calc(38vw - 34px), 286px), clamp(226px, calc(78vw - 34px), 306px)" />
+                                    <img src="img/header-2.webp" alt="" width="630" height="790" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="hero__card" aria-hidden="true">
-                                <img src="img/header-3.webp" alt="plantillas de negocio" width="240" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/header-3-320.avif 320w, img/optimized/v1/header-3-480.avif 480w, img/optimized/v1/header-3-560.avif 560w, img/optimized/v1/header-3-624.avif 624w"
+                                        sizes="(min-width: 1024px) 286px, (min-width: 768px) clamp(226px, calc(38vw - 34px), 286px), clamp(226px, calc(78vw - 34px), 306px)" />
+                                    <img src="img/header-3.webp" alt="" width="630" height="790" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                         </div>
                     </div>
@@ -310,7 +326,11 @@
                         <article class="module-card">
                             <svg class="module-card__crest" aria-hidden="true"><use href="#icon-lion-crest"></use></svg>
                             <div class="module-card__media">
-                                <img src="img/habits-temp.webp" alt="Vista previa de las plantillas del módulo de Hábitos" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/habits-temp-400.avif 400w, img/optimized/v1/habits-temp-600.avif 600w, img/optimized/v1/habits-temp-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) min(344px, calc((100vw - 118px) / 3)), (min-width: 768px) calc((100vw - 100px) / 2), calc(100vw - 50px)" />
+                                    <img src="img/habits-temp.webp" alt="Vista previa de las plantillas del módulo de Hábitos" width="1200" height="600" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <div class="module-card__body">
                                 <h3 class="module-card__title">Hábitos</h3>
@@ -334,7 +354,11 @@
                         <article class="module-card">
                             <svg class="module-card__crest" aria-hidden="true"><use href="#icon-lion-crest"></use></svg>
                             <div class="module-card__media">
-                                <img src="img/finances-temp.webp" alt="Vista previa de las plantillas del módulo de Dinero" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/finances-temp-400.avif 400w, img/optimized/v1/finances-temp-600.avif 600w, img/optimized/v1/finances-temp-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) min(344px, calc((100vw - 118px) / 3)), (min-width: 768px) calc((100vw - 100px) / 2), calc(100vw - 50px)" />
+                                    <img src="img/finances-temp.webp" alt="Vista previa de las plantillas del módulo de Dinero" width="1200" height="600" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <div class="module-card__body">
                                 <h3 class="module-card__title">Finanzas</h3>
@@ -358,7 +382,11 @@
                         <article class="module-card">
                             <svg class="module-card__crest" aria-hidden="true"><use href="#icon-lion-crest"></use></svg>
                             <div class="module-card__media">
-                                <img src="img/business-temp.webp" alt="Vista previa de las plantillas del módulo de Negocios" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/business-temp-400.avif 400w, img/optimized/v1/business-temp-600.avif 600w, img/optimized/v1/business-temp-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) min(344px, calc((100vw - 118px) / 3)), (min-width: 768px) calc((100vw - 100px) / 2), calc(100vw - 50px)" />
+                                    <img src="img/business-temp.webp" alt="Vista previa de las plantillas del módulo de Negocios" width="1200" height="600" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <div class="module-card__body">
                                 <h3 class="module-card__title">Negocios y Emprendimiento</h3>
@@ -388,7 +416,11 @@
                         <article class="bonus-card">
                             <svg class="bonus-card__crest" aria-hidden="true"><use href="#icon-gift"></use></svg>
                             <div class="bonus-card__media">
-                                <img src="img/bonus-1.webp" alt="Vista previa del Checklist de Alto Rendimiento" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/bonus-1-400.avif 400w, img/optimized/v1/bonus-1-720.avif 720w, img/optimized/v1/bonus-1-960.avif 960w"
+                                        sizes="auto, (min-width: 1024px) min(344px, calc((100vw - 118px) / 3)), (min-width: 768px) calc((100vw - 100px) / 2), calc(100vw - 50px)" />
+                                    <img src="img/bonus-1.webp" alt="Vista previa del Checklist de Alto Rendimiento" width="1200" height="900" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <div class="bonus-card__body">
                                 <span class="bonus-card__eyebrow">Bonus #1</span>
@@ -404,7 +436,11 @@
                         <article class="bonus-card">
                             <svg class="bonus-card__crest" aria-hidden="true"><use href="#icon-gift"></use></svg>
                             <div class="bonus-card__media">
-                                <img src="img/bonus-2.webp" alt="Vista previa del Círculo Mentes Maestras" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/bonus-2-400.avif 400w, img/optimized/v1/bonus-2-720.avif 720w, img/optimized/v1/bonus-2-960.avif 960w"
+                                        sizes="auto, (min-width: 1024px) min(344px, calc((100vw - 118px) / 3)), (min-width: 768px) calc((100vw - 100px) / 2), calc(100vw - 50px)" />
+                                    <img src="img/bonus-2.webp" alt="Vista previa del Círculo Mentes Maestras" width="1200" height="900" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <div class="bonus-card__body">
                                 <span class="bonus-card__eyebrow">Bonus #2</span>
@@ -423,7 +459,11 @@
                         <article class="bonus-card">
                             <svg class="bonus-card__crest" aria-hidden="true"><use href="#icon-gift"></use></svg>
                             <div class="bonus-card__media">
-                                <img src="img/bonus-3.webp" alt="Vista previa del bonus sorpresa" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/bonus-3-400.avif 400w, img/optimized/v1/bonus-3-720.avif 720w, img/optimized/v1/bonus-3-960.avif 960w"
+                                        sizes="auto, (min-width: 1024px) min(344px, calc((100vw - 118px) / 3)), (min-width: 768px) calc((100vw - 100px) / 2), calc(100vw - 50px)" />
+                                    <img src="img/bonus-3.webp" alt="Vista previa del bonus sorpresa" width="1200" height="900" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <div class="bonus-card__body">
                                 <span class="bonus-card__eyebrow">Bonus sorpresa</span>
@@ -565,7 +605,11 @@
                             <h3 class="path-card__heading"><span class="path-card__eyebrow path-card__eyebrow--bad">Opción #1:</span> Seguir igual.</h3>
                             <div class="path-card__divider" aria-hidden="true"></div>
                             <div class="path-card__media">
-                                <img src="img/path-1.webp" alt="camino 1" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/path-1-350.avif 350w, img/optimized/v1/path-1-700.avif 700w"
+                                        sizes="auto, (min-width: 768px) 300px, min(400px, calc(85vw - 99px))" />
+                                    <img src="img/path-1.webp" alt="camino 1" width="700" height="720" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <p class="path-card__desc">Sin sistema. Sin claridad en tu dinero. Sin avanzar en tus proyectos. Otro mes más en piloto automático.</p>
                         </article>
@@ -576,7 +620,11 @@
                             <h3 class="path-card__heading"><span class="path-card__eyebrow path-card__eyebrow--good">Opción #2:</span> Tomar acción hoy.</h3>
                             <div class="path-card__divider" aria-hidden="true"></div>
                             <div class="path-card__media">
-                                <img src="img/path-2.webp" alt="camino 2" width="400" height="300" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/path-2-350.avif 350w, img/optimized/v1/path-2-700.avif 700w"
+                                        sizes="auto, (min-width: 768px) 300px, min(400px, calc(85vw - 99px))" />
+                                    <img src="img/path-2.webp" alt="camino 2" width="700" height="720" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <p class="path-card__desc">Activar el sistema completo. Ordenar tus hábitos, tu dinero y tus proyectos desde ya, con todo lo que ya viste arriba.</p>
                         </article>
@@ -612,49 +660,105 @@
                 </div>
 
                 <div class="testimonials">
-                    <div class="testimonials__carousel">
+                    <div class="testimonials__carousel" role="region" aria-label="Testimonios de clientes" tabindex="0">
                         <div class="testimonials__track">
                             <figure class="testimonials__card">
-                                <img src="img/testimonios/t1.webp" alt="Testimonio de cliente 1" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t1-320.avif 320w, img/optimized/v1/testimonios/t1-480.avif 480w, img/optimized/v1/testimonios/t1-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t1.webp" alt="Testimonio de cliente 1" width="1122" height="1402" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card">
-                                <img src="img/testimonios/t2.webp" alt="Testimonio de cliente 2" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t2-320.avif 320w, img/optimized/v1/testimonios/t2-480.avif 480w, img/optimized/v1/testimonios/t2-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t2.webp" alt="Testimonio de cliente 2" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card">
-                                <img src="img/testimonios/t3.webp" alt="Testimonio de cliente 3" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t3-320.avif 320w, img/optimized/v1/testimonios/t3-480.avif 480w, img/optimized/v1/testimonios/t3-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t3.webp" alt="Testimonio de cliente 3" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card">
-                                <img src="img/testimonios/t4.webp" alt="Testimonio de cliente 4" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t4-320.avif 320w, img/optimized/v1/testimonios/t4-480.avif 480w, img/optimized/v1/testimonios/t4-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t4.webp" alt="Testimonio de cliente 4" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card">
-                                <img src="img/testimonios/t5.webp" alt="Testimonio de cliente 5" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t5-320.avif 320w, img/optimized/v1/testimonios/t5-480.avif 480w, img/optimized/v1/testimonios/t5-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t5.webp" alt="Testimonio de cliente 5" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card">
-                                <img src="img/testimonios/t6.webp" alt="Testimonio de cliente 6" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t6-320.avif 320w, img/optimized/v1/testimonios/t6-480.avif 480w, img/optimized/v1/testimonios/t6-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t6.webp" alt="Testimonio de cliente 6" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card">
-                                <img src="img/testimonios/t7.webp" alt="Testimonio de cliente 7" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t7-320.avif 320w, img/optimized/v1/testimonios/t7-480.avif 480w, img/optimized/v1/testimonios/t7-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t7.webp" alt="Testimonio de cliente 7" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card" aria-hidden="true">
-                                <img src="img/testimonios/t1.webp" alt="Testimonio de cliente" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t1-320.avif 320w, img/optimized/v1/testimonios/t1-480.avif 480w, img/optimized/v1/testimonios/t1-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t1.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card" aria-hidden="true">
-                                <img src="img/testimonios/t2.webp" alt="Testimonio de cliente" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t2-320.avif 320w, img/optimized/v1/testimonios/t2-480.avif 480w, img/optimized/v1/testimonios/t2-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t2.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card" aria-hidden="true">
-                                <img src="img/testimonios/t3.webp" alt="Testimonio de cliente" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t3-320.avif 320w, img/optimized/v1/testimonios/t3-480.avif 480w, img/optimized/v1/testimonios/t3-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t3.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card" aria-hidden="true">
-                                <img src="img/testimonios/t4.webp" alt="Testimonio de cliente" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t4-320.avif 320w, img/optimized/v1/testimonios/t4-480.avif 480w, img/optimized/v1/testimonios/t4-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t4.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card" aria-hidden="true">
-                                <img src="img/testimonios/t5.webp" alt="Testimonio de cliente" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t5-320.avif 320w, img/optimized/v1/testimonios/t5-480.avif 480w, img/optimized/v1/testimonios/t5-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t5.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card" aria-hidden="true">
-                                <img src="img/testimonios/t6.webp" alt="Testimonio de cliente" width="1080" height="1350" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t6-320.avif 320w, img/optimized/v1/testimonios/t6-480.avif 480w, img/optimized/v1/testimonios/t6-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t6.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                             <figure class="testimonials__card" aria-hidden="true">
-                                <img src="img/testimonios/t7.webp" alt="Testimonio de cliente" width="1080" height="1350" loading="eager" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/testimonios/t7-320.avif 320w, img/optimized/v1/testimonios/t7-480.avif 480w, img/optimized/v1/testimonios/t7-800.avif 800w"
+                                        sizes="auto, (min-width: 1024px) 398px, (min-width: 768px) 338px, clamp(198px, calc(75vw - 2px), 338px)" />
+                                    <img src="img/testimonios/t7.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async" />
+                                </picture>
                             </figure>
                         </div>
                     </div>
@@ -671,7 +775,11 @@
 
                     <div class="offer-card">
                         <div class="offer-card__mockup">
-                            <img src="img/PACK.webp" alt="Mockups de todos los productos del MegaPack Productivo" width="420" height="280" />
+                            <picture>
+                                <source type="image/avif" srcset="img/optimized/v1/PACK-420.avif 420w, img/optimized/v1/PACK-700.avif 700w, img/optimized/v1/PACK-980.avif 980w, img/optimized/v1/PACK-1260.avif 1260w"
+                                    sizes="auto, (min-width: 1024px) 620px, (min-width: 768px) 420px, min(92vw, 340px)" />
+                                <img src="img/PACK.webp" alt="Mockups de todos los productos del MegaPack Productivo" width="1400" height="900" loading="lazy" decoding="async" />
+                            </picture>
                         </div>
 
                         <ul class="offer-card__list">
@@ -763,7 +871,11 @@
                 <div class="guarantee__glow" aria-hidden="true"></div>
                 <div class="container guarantee__container">
                     <div class="guarantee__media">
-                        <img src="img/guarantee-7-days.webp" alt="Sello de garantía de 7 días" width="320" height="320" />
+                        <picture>
+                            <source type="image/avif" srcset="img/optimized/v1/guarantee-7-days-288.avif 288w, img/optimized/v1/guarantee-7-days-576.avif 576w, img/optimized/v1/guarantee-7-days-720.avif 720w"
+                                sizes="auto, (min-width: 1024px) 360px, 280px" />
+                            <img src="img/guarantee-7-days.webp" alt="Sello de garantía de 7 días" width="1024" height="904" loading="lazy" decoding="async" />
+                        </picture>
                     </div>
 
                     <div class="guarantee__content">
@@ -790,21 +902,33 @@
                     <div class="steps__grid">
                         <article class="step-card">
                             <div class="step-card__media">
-                                <img src="img/step-1.webp" alt="Formulario de registro" width="320" height="220" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/step-1-360.avif 360w, img/optimized/v1/step-1-720.avif 720w, img/optimized/v1/step-1-1080.avif 1080w"
+                                        sizes="auto, (min-width: 768px) min(262px, calc((100vw - 262px) / 3)), calc(100vw - 98px)" />
+                                    <img src="img/step-1.webp" alt="Formulario de registro" width="1400" height="960" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <p class="step-card__label"><span class="step-card__number">Paso #1:</span> Llena tus datos en el formulario</p>
                         </article>
 
                         <article class="step-card">
                             <div class="step-card__media">
-                                <img src="img/step-2.webp" alt="Bandeja de entrada con el correo de acceso" width="320" height="220" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/step-2-360.avif 360w, img/optimized/v1/step-2-720.avif 720w, img/optimized/v1/step-2-1080.avif 1080w"
+                                        sizes="auto, (min-width: 768px) min(262px, calc((100vw - 262px) / 3)), calc(100vw - 98px)" />
+                                    <img src="img/step-2.webp" alt="Bandeja de entrada con el correo de acceso" width="1514" height="1039" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <p class="step-card__label"><span class="step-card__number">Paso #2:</span> Revisa tu correo electrónico</p>
                         </article>
 
                         <article class="step-card">
                             <div class="step-card__media">
-                                <img src="img/step-3.webp" alt="Plantillas impresas en uso" width="320" height="220" loading="lazy" />
+                                <picture>
+                                    <source type="image/avif" srcset="img/optimized/v1/step-3-360.avif 360w, img/optimized/v1/step-3-720.avif 720w, img/optimized/v1/step-3-1080.avif 1080w"
+                                        sizes="auto, (min-width: 768px) min(262px, calc((100vw - 262px) / 3)), calc(100vw - 98px)" />
+                                    <img src="img/step-3.webp" alt="Plantillas impresas en uso" width="1515" height="1038" loading="lazy" decoding="async" />
+                                </picture>
                             </div>
                             <p class="step-card__label"><span class="step-card__number">Paso #3:</span> Imprime y comienza a usarlas hoy mismo</p>
                         </article>
@@ -894,7 +1018,7 @@
             <footer class="site-footer">
                 <div class="container site-footer__inner">
                     <nav class="site-footer__links" aria-label="Enlaces legales">
-                        <a href="#" class="site-footer__link">Políticas de Privacidad</a>
+                        <a href="mailto:mentesmaestrasdigital@gmail.com?subject=Consulta%20de%20privacidad" class="site-footer__link">Consultas de privacidad</a>
                     </nav>
                     <p class="site-footer__copyright">© 2026 Mentes Maestras</p>
                 </div>

@@ -1,3 +1,27 @@
+@font-face {
+    font-family: Fraunces;
+    src: url("fonts/v1/fraunces.woff2") format("woff2");
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Fraunces;
+    src: url("fonts/v1/fraunces-italic.woff2") format("woff2");
+    font-weight: 500 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Manrope;
+    src: url("fonts/v1/manrope.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
+
     /* ============================
     1. TOKENS / VARIABLES
     ============================ */
@@ -58,6 +82,10 @@ body {
 
 img {
     max-width: 100%;
+    display: block;
+}
+
+picture {
     display: block;
 }
 
@@ -137,7 +165,6 @@ html {
     font-size: clamp(1.75rem, 6vw, 3.25rem);
     line-height: 1.15;
     max-width: 22ch;
-    animation: hero-fade-up 0.8s ease-out both;
 }
 
 .hero__title-accent {
@@ -149,18 +176,12 @@ html {
     font-size: clamp(1rem, 2.4vw, 1.25rem);
     color: var(--text-secondary);
     max-width: 38ch;
-    animation: hero-fade-up 0.8s ease-out 0.15s both;
 }
 
-@keyframes hero-fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.hero__carousel:focus-visible,
+.testimonials__carousel:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
 }
 
 /* ============================
@@ -170,8 +191,8 @@ html {
     width: 100%;
     max-width: 100vw;
     overflow: hidden;
-    margin-block: var(--space-4);
-    touch-action: pan-y; /* vuelve a pan-y: el JS decide cuándo tomar el control horizontal */
+    margin-block: var(--space-2) var(--space-4);
+    touch-action: pan-y pinch-zoom;
     cursor: default;
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -181,7 +202,6 @@ html {
     display: flex;
     gap: var(--space-3);
     width: max-content;
-    will-change: transform;
 }
 
 .hero__card {
@@ -197,9 +217,14 @@ html {
     border-radius: var(--radius-lg);
 }
 
+.hero__card picture,
 .hero__card img {
     width: 100%;
+}
+
+.hero__card img {
     aspect-ratio: 4 / 5;
+    height: auto;
     object-fit: contain;
     filter: drop-shadow(0 8px 20px rgba(0, 1, 1, 0.5));
     -webkit-user-drag: none;
@@ -222,29 +247,6 @@ html {
 @media (min-width: 1024px) {
     .hero__card {
         width: 320px;
-    }
-}
-
-/* Accesibilidad */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-    .hero__title,
-    .hero__subtitle,
-    .stat-card,
-    .step-card,
-    .faq__answer-wrapper,
-    .faq__icon::after,
-    .btn--gold::before,
-    .offer-card__price-amount.is-shaking,
-    .offer-card__price.is-urgent,
-    .compare-card,
-    .fit-card {
-        animation: none;
-        transition: none;
-        opacity: 1;
-        transform: none;
     }
 }
 
@@ -437,6 +439,7 @@ html {
 
 .module-card__media img {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
@@ -593,6 +596,7 @@ html {
 
 .bonus-card__media img {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
@@ -844,10 +848,13 @@ html {
     overflow: hidden;
 }
 
+.path-card__media picture {
+    width: min(85%, 400px);
+}
+
 .path-card__media img {
-    max-width: 85%;
-    max-height: 100%;
-    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .path-card__desc {
@@ -974,7 +981,7 @@ html {
     width: 100%;
     max-width: 100vw;
     overflow: hidden;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     cursor: default;
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -984,6 +991,10 @@ html {
     display: flex;
     gap: var(--space-3);
     width: max-content;
+}
+
+.hero__track.is-moving,
+.testimonials__track.is-moving {
     will-change: transform;
 }
 
@@ -1302,18 +1313,18 @@ html {
     background: linear-gradient(120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 100%);
     transform: skewX(-20deg);
     pointer-events: none;
-    animation: btn-shine 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn--gold:hover::before,
+    .btn--gold:focus-visible::before {
+        animation: btn-shine 0.8s ease-out;
+    }
 }
 
 @keyframes btn-shine {
-    0% {
-        left: -75%;
-    }
-    35% {
-        left: 125%;
-    }
-    100% {
-        left: 125%;
+    to {
+        transform: translateX(450%) skewX(-20deg);
     }
 }
 
@@ -1371,15 +1382,18 @@ html {
     justify-content: center;
 }
 
+.guarantee__media picture {
+    width: min(100%, 280px);
+}
+
 .guarantee__media img {
     width: 100%;
-    max-width: 280px;
     height: auto;
 }
 
 @media (min-width: 1024px) {
-    .guarantee__media img {
-        max-width: 360px;
+    .guarantee__media picture {
+        width: min(100%, 360px);
     }
 }
 
@@ -1736,7 +1750,7 @@ html {
 }
 
 .offer-card__price.is-urgent {
-    animation: price-pulse 1.8s ease-in-out infinite;
+    animation: price-pulse 1.8s ease-in-out 2;
 }
 
 @keyframes price-pulse {
@@ -2015,4 +2029,26 @@ html {
 
 .fit-card__icon--bad {
     color: #e0584a;
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .stat-card,
+    .step-card,
+    .faq__answer-wrapper,
+    .faq__icon::after,
+    .btn--gold::before,
+    .offer-card__price-amount.is-shaking,
+    .offer-card__price.is-urgent,
+    .compare-card,
+    .fit-card,
+    .path-card {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
 }

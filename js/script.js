@@ -1,131 +1,133 @@
-    function setupDragCarousel(carousel, track, speed) {
+function setupDragCarousel(carousel, track, speed) {
     if (!carousel || !track) return;
 
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const firstCard = track.firstElementChild;
+    const firstCopy = track.querySelector('[aria-hidden="true"]');
+    if (!firstCard || !firstCopy) return;
 
-    let posX = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let setWidth = 0;
-    let isDragging = false;
+    let position = 0;
+    let frame = null;
+    let previousTime = null;
+    let inView = false;
+    let hovered = false;
+    let pointerId = null;
     let startX = 0;
-    let startY = 0;
-    let dragStartPos = 0;
-    let directionLock = null;
-    const autoScrollSpeed = prefersReducedMotion ? 0 : speed;
-    const LOCK_THRESHOLD = 6;
+    let dragStart = 0;
+    let dragging = false;
 
-    function getSetWidth() {
-        return track.scrollWidth / 2;
+    function moveTo(value) {
+        if (setWidth <= 0) return;
+        position = ((value % setWidth) + setWidth) % setWidth;
+        track.style.transform = `translateX(${-position}px)`;
     }
 
-    function wrap(value) {
-        if (setWidth <= 0) return value;
-        return ((value % setWidth) + setWidth) % setWidth;
-    }
-
-    function updateTransform() {
-        track.style.transform = `translateX(${-posX}px)`;
-    }
-
-    function tick() {
-        if (!isDragging) {
-        posX = wrap(posX + autoScrollSpeed);
-        updateTransform();
+    function tick(now) {
+        if (previousTime !== null) {
+            const elapsed = Math.min(now - previousTime, 50);
+            moveTo(position + speed * elapsed / 1000);
         }
-        requestAnimationFrame(tick);
+        previousTime = now;
+        frame = requestAnimationFrame(tick);
     }
 
-    function onPointerDown(e) {
-        if (e.pointerType !== "mouse") return;
-        isDragging = true;
-        startX = e.clientX;
-        dragStartPos = posX;
-    }
+    function updateAnimation() {
+        const visible = inView && !document.hidden;
+        const autoplay = visible && setWidth > 0 && !reducedMotion.matches &&
+            !hovered && pointerId === null && !carousel.matches(":focus-within");
+        track.classList.toggle("is-moving", autoplay || (visible && dragging));
 
-    function onPointerMove(e) {
-        if (e.pointerType !== "mouse" || !isDragging) return;
-        const delta = startX - e.clientX;
-        posX = wrap(dragStartPos + delta);
-        updateTransform();
-    }
-
-    function onPointerUp(e) {
-        if (e.pointerType !== "mouse") return;
-        isDragging = false;
-    }
-
-    carousel.addEventListener("pointerdown", onPointerDown);
-    carousel.addEventListener("pointermove", onPointerMove);
-    carousel.addEventListener("pointerup", onPointerUp);
-    carousel.addEventListener("pointercancel", onPointerUp);
-    carousel.addEventListener("pointerleave", onPointerUp);
-
-    function onTouchStart(e) {
-        const touch = e.touches[0];
-        startX = touch.clientX;
-        startY = touch.clientY;
-        dragStartPos = posX;
-        directionLock = null;
-        isDragging = false;
-    }
-
-    function onTouchMove(e) {
-        const touch = e.touches[0];
-        const deltaX = startX - touch.clientX;
-        const deltaY = startY - touch.clientY;
-
-        if (!directionLock) {
-        if (
-            Math.abs(deltaX) < LOCK_THRESHOLD &&
-            Math.abs(deltaY) < LOCK_THRESHOLD
-        )
-            return;
-        directionLock =
-            Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
-        if (directionLock === "horizontal") isDragging = true;
-        }
-
-        if (directionLock === "horizontal") {
-        e.preventDefault();
-        posX = wrap(dragStartPos + deltaX);
-        updateTransform();
+        if (autoplay && frame === null) {
+            frame = requestAnimationFrame(tick);
+        } else if (!autoplay && frame !== null) {
+            cancelAnimationFrame(frame);
+            frame = null;
+            previousTime = null;
         }
     }
 
-    function onTouchEnd() {
-        isDragging = false;
-        directionLock = null;
-    }
-
-    carousel.addEventListener("touchstart", onTouchStart, { passive: true });
-    carousel.addEventListener("touchmove", onTouchMove, { passive: false });
-    carousel.addEventListener("touchend", onTouchEnd);
-    carousel.addEventListener("touchcancel", onTouchEnd);
-
-    window.addEventListener("resize", () => {
-        setWidth = getSetWidth();
+    carousel.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || !event.isPrimary || pointerId !== null) return;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        dragStart = position;
+        carousel.setPointerCapture(pointerId);
+        updateAnimation();
     });
 
-    setWidth = getSetWidth();
-    requestAnimationFrame(tick);
+    carousel.addEventListener("pointermove", (event) => {
+        if (event.pointerId !== pointerId) return;
+        const delta = startX - event.clientX;
+        if (!dragging) {
+            if (Math.abs(delta) < 6) return;
+            dragging = true;
+            updateAnimation();
+        }
+        moveTo(dragStart + delta);
+    });
+
+    function releasePointer(event) {
+        if (event.pointerId !== pointerId) return;
+        pointerId = null;
+        dragging = false;
+        updateAnimation();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    carousel.addEventListener("pointerup", releasePointer);
+    carousel.addEventListener("pointercancel", releasePointer);
+    carousel.addEventListener("lostpointercapture", releasePointer);
+
+    carousel.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        hovered = true;
+        updateAnimation();
+    });
+    carousel.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "mouse") return;
+        hovered = false;
+        updateAnimation();
+    });
+
+    carousel.addEventListener("focus", updateAnimation);
+    carousel.addEventListener("blur", updateAnimation);
+    carousel.addEventListener("keydown", (event) => {
+        const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        const nextOffset = firstCard.nextElementSibling.offsetLeft - firstCard.offsetLeft;
+        moveTo(position + nextOffset * direction);
+    });
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        updateAnimation();
+    });
+    visibilityObserver.observe(carousel);
+
+    const sizeObserver = new ResizeObserver(() => {
+        setWidth = firstCopy.offsetLeft - firstCard.offsetLeft;
+        moveTo(position);
+        updateAnimation();
+    });
+    sizeObserver.observe(track);
+
+    document.addEventListener("visibilitychange", updateAnimation);
+    reducedMotion.addEventListener("change", updateAnimation);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
     setupDragCarousel(
         document.querySelector(".hero__carousel"),
         document.querySelector(".hero__track"),
-        1.5,
+        90,
     );
-    });
-
-    window.addEventListener("load", () => {
     setupDragCarousel(
         document.querySelector(".testimonials__carousel"),
         document.querySelector(".testimonials__track"),
-        0.9,
+        54,
     );
-    });
+});
 
     document.addEventListener("DOMContentLoaded", () => {
     const cards = document.querySelectorAll(".social-proof .stat-card");

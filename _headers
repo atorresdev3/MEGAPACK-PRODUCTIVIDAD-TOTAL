@@ -1,0 +1,6 @@
+# Change the folder version in the asset URLs when replacing these files.
+/img/optimized/v1/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/v1/*
+  Cache-Control: public, max-age=31536000, immutable

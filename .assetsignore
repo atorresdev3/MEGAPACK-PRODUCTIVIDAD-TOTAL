@@ -1,1 +1,24 @@
-megapack-capi-worker/
+# Solo se publica la lista de archivos y tipos de recurso de la landing.
+*
+!/index.html
+!/styles.css
+!/_headers
+!/favicon.ico
+!/favicon/
+!/favicon/*.png
+!/favicon/*.svg
+!/favicon/site.webmanifest
+!/fonts/
+!/fonts/**/
+!/fonts/**/*.woff2
+!/fonts/**/OFL-*.txt
+!/img/
+!/img/**/
+!/img/**/*.avif
+!/img/**/*.webp
+!/img/**/*.png
+!/img/**/*.jpg
+!/img/**/*.jpeg
+!/js/
+!/js/script.js
+!/js/tracking.js
